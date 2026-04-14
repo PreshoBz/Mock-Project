@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>UBMTS - Dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>UBMTS Dashboard</h1>
+      <p>Welcome, <span id="userName"></span> (<span id="userRole"></span>)</p>
+      <button id="logoutBtn">Logout</button>
+    </header>
+
+    <main>
+      <section id="studentView" class="hidden">
+        <h3>Available Tutoring Sessions</h3>
+        <div id="sessionList" class="session-list"></div>
+      </section>
+      <section id="tutorView" class="hidden">
+        <div id="createSessionArea">
+          <h3>Create a New Tutoring Session</h3>
+          <form id="createSessionForm">
+            <input
+              type="text"
+              id="sessionSubject"
+              placeholder="Subject (e.g., Algebra II)"
+              required
+            />
+            <select id="sessionDay">
+              <option value="Monday">Monday</option>
+              <option value="Tuesday">Tuesday</option>
+              <option value="Wednesday">Wednesday</option>
+              <option value="Thursday">Thursday</option>
+              <option value="Friday">Friday</option>
+            </select>
+            <input type="time" id="sessionTime" required />
+            <input
+              type="number"
+              id="sessionCapacity"
+              placeholder="Max Capacity"
+              min="1"
+              required
+            />
+            <button type="submit">Publish Session</button>
+          </form>
+        </div>
+
+        <hr />
+
+        <h3>Manage Your Sessions</h3>
+        <div id="myTutorSessions" class="session-list"></div>
+      </section>
+
+      <section id="adminView" class="hidden">
+        <h3>System Management</h3>
+        <div id="tutorApprovalList"></div>
+      </section>
+    </main>
+
+    <script src="dashboard.js"></script>
+  </body>
+</html>
